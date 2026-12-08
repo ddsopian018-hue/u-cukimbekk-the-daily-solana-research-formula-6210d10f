@@ -26,6 +26,11 @@ def main() -> int:
     if not text:
         print("error: formula text is empty", file=sys.stderr)
         return 1
+    # Gate text is single-line prose: reject control characters (except tab,
+    # which str methods would otherwise let through into the output file).
+    if any(ord(ch) < 32 and ch != "\t" for ch in text):
+        print("error: formula contains control characters", file=sys.stderr)
+        return 1
     try:
         text.encode("utf-8")
     except UnicodeEncodeError as exc:
